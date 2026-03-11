@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLATON GAMES 7</title>
+
+    <link rel="icon" href="favicon.png" type="image/png">
+
+    <meta name="description" content="Найкраща стратегія Tower Defense.">
+    <meta name="keywords" content="Гра, Platon Games">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0f0c29 50%, #000000 100%);
+            background-attachment: fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            overflow-x: hidden;
+            overflow-y: auto; 
+            padding: 40px 20px;
+            user-select: none;
+        }
+
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            z-index: -1;
+            animation: drift 60s linear infinite;
+        }
+
+        @keyframes drift {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            background: linear-gradient(to right, #ffd700, #ff8c00, #ff4500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0px 10px 40px rgba(255, 140, 0, 0.3);
+        }
+
+        .games-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        /* ЕКСТРЕМАЛЬНО "ВІДГРИЗЕНА" КАРТКА */
+        .game-card {
+            display: block;
+            text-decoration: none;
+            position: relative;
+            width: 400px;
+            height: 550px;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 4px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.03);
+            
+            /* Нова складна форма надкусу (майже половина низу відсутня) */
+            clip-path: polygon(
+                0% 0%, 100% 0%, 
+                100% 45%, 
+                88% 50%, 95% 60%, 80% 65%, 
+                85% 75%, 70% 80%, 75% 90%, 
+                55% 92%, 50% 100%, 
+                0% 100%
+            );
+        }
+
+        .game-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 40px 120px rgba(255, 215, 0, 0.4);
+            border-color: rgba(255, 215, 0, 0.8);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .game-card:hover img {
+            transform: scale(1.15);
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .game-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .play-icon {
+            font-size: 6rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+        }
+
+        .play-text {
+            font-weight: 800;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; letter-spacing: 3px; }
+            .game-card { width: 85vw; height: 120vw; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <header class="header">
+        <h1>PLATON GAMES 7</h1>
+    </header>
+
+    <main class="games-container">
+        <a href="https://platon-lab.github.io/Cricket/" target="_blank" class="game-card">
+            <img src="Cri.png" alt="Cricket Game">
+            <div class="play-overlay">
+                <span class="play-icon">🏏</span>
+                <span class="play-text">ГРАТИ</span>
+            </div>
+        </a>
+    </main>
+
+</body>
+</html>
